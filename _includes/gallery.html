@@ -3,7 +3,16 @@
   Valfri bildtext i _data/captions.yml (filnamn: "text"), annars används filnamnet.
   Parameter: limit (valfritt max antal bilder).
 {%- endcomment -%}
-{% assign works = site.static_files | where_exp: "f", "f.path contains '/assets/images/portfolio/'" | where_exp: "f", "f.extname == '.jpg' or f.extname == '.jpeg' or f.extname == '.png' or f.extname == '.webp' or f.extname == '.JPG'" | sort: "modified_time" | reverse %}
+{% assign extensions = ".jpg,.jpeg,.png,.webp" | split: "," %}
+{% assign files = site.static_files | where_exp: "f", "f.path contains '/assets/images/portfolio/'" %}
+{% assign works = "" | split: "," %}
+{% for f in files %}
+  {% assign extension = f.extname | downcase %}
+  {% if extensions contains extension %}
+    {% assign works = works | push: f %}
+  {% endif %}
+{% endfor %}
+{% assign works = works | sort: "modified_time" | reverse %}
 {% if works.size == 0 %}
   <p class="empty">Inga bilder ännu. Lägg bilder i <code>assets/images/portfolio/</code> så dyker de upp här.</p>
 {% else %}

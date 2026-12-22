@@ -1,0 +1,56 @@
+<head>
+	<title>{% if page.layout == 'home' %}{{ site.title }} – {{ site.subtitle }} – portfolio och beställning{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	{% seo title=false %}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "LocalBusiness",
+		"@id": "{{ site.url }}{{ site.baseurl }}/#business",
+		"name": "{{ site.title }}",
+		"description": {{ site.description | jsonify }},
+		"url": "{{ site.url }}{{ site.baseurl }}/",
+		"image": "{{ site.image | absolute_url }}",
+		"logo": "{{ site.logo | absolute_url }}",
+		"knowsAbout": ["handgjord keramik", "kavling av lera", "ringling av lera"],
+		"sameAs": {{ site.social.links | jsonify }}
+	}
+	</script>
+	{% if page.permalink == '/butik/' %}
+	{% assign items = site.products | where: "available", true | sort: "order" %}
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ItemList",
+		"itemListElement": [
+		{% for p in items %}
+			{
+				"@type": "ListItem",
+				"position": {{ forloop.index }},
+				"item": {
+					"@type": "Product",
+					"name": {{ p.title | jsonify }},
+					"description": {{ p.content | strip_html | strip_newlines | strip | jsonify }},
+					{% if p.image %}"image": "{{ p.image | absolute_url }}",{% endif %}
+					"brand": {"@type": "Brand", "name": "{{ site.title }}"},
+					"offers": {
+						"@type": "Offer",
+						"priceCurrency": "SEK",
+						"price": "{{ p.price }}",
+						"availability": "https://schema.org/InStock",
+						"url": "{{ '/bestall/' | absolute_url }}"
+					}
+				}
+			}{% unless forloop.last %},{% endunless %}
+		{% endfor %}
+		]
+	}
+	</script>
+	{% endif %}
+	<link rel="icon" href="{{ "assets/images/favicon.svg" | relative_url }}" type="image/svg+xml" />
+	<link rel="icon" href="{{ "assets/images/favicon.ico" | relative_url }}" sizes="any" />
+	<link rel="apple-touch-icon" href="{{ "assets/images/apple-touch-icon.png" | relative_url }}" />
+	<link rel="stylesheet" href="{{ "assets/css/main.css" | relative_url }}" />
+	<noscript><link rel="stylesheet" href="{{ "assets/css/noscript.css" | relative_url }}" /></noscript>
+</head>

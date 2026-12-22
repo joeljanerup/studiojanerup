@@ -1,0 +1,50 @@
+// Misc.
+	$misc: (
+		z-index-base:		10000
+	);
+
+// Duration.
+	$duration: (
+		menu:				0.45s,
+		transition:			0.2s
+	);
+
+// Size.
+	$size: (
+		border-radius:		4px,
+		border-width:		1px,
+		element-height:		3em,
+		element-margin:		2em,
+		gutter:				2.5em,
+		field-gutter:		2em,
+		inner:				68em,
+		menu:				22em
+	);
+
+// Font.
+	$font: (
+		family:				('Source Sans Pro', Helvetica, sans-serif),
+		family-fixed:		('Courier New', monospace),
+		weight:				300,
+		weight-bold:		900,
+		weight-bold-alt:	700,
+		letter-spacing:		0.35em,
+		letter-spacing-alt:	-0.035em
+	);
+
+// Palette. Hämtad från logotypen: kräm #F5F1E6, mörkbrun #443B34, lera som accent.
+	$palette: (
+		bg:					#F5F1E6,
+		bg-accent:			#443B34,
+		bg-alt:				#EBE4D3,
+		fg:					#5A4F47,
+		fg-accent:			#F5F1E6,
+		border:				#CFC6B3,
+		border-bg:			rgba(68,59,52,0.06),
+		accent1:			#B5795A,
+		accent2:			#8E9A7B,
+		accent3:			#C9A27F,
+		accent4:			#8E6B55,
+		accent5:			#A8A28F,
+		accent6:			#C08A6B,
+	);

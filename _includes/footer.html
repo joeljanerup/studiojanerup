@@ -1,0 +1,23 @@
+<!-- Footer -->
+<footer id="footer">
+	<div class="inner">
+		<section>
+			<h2>Kontakt</h2>
+			<p>Frågor eller specialbeställning? Skriv till <a href="#" data-mail="{{ site.email | split: '@' | first }}|{{ site.email | split: '@' | last }}" class="mail-link">Visa e-postadress</a> eller <a href="{{ "/bestall/" | relative_url }}">lägg en beställning</a>.</p>
+		</section>
+		<section>
+			<h2>Följ</h2>
+			<ul class="icons">
+				{% for s in site.socials %}
+					{% if s[1] != "" %}
+					<li><a href="{{ s[1] }}" class="icon brands style2 fa-{{ s[0] | downcase }}" target="_blank" rel="noopener noreferrer"><span class="label">{{ s[0] }}</span></a></li>
+					{% endif %}
+				{% endfor %}
+				<li><a href="#" data-mail="{{ site.email | split: '@' | first }}|{{ site.email | split: '@' | last }}" class="icon solid style2 fa-envelope"><span class="label">E-post</span></a></li>
+			</ul>
+		</section>
+		<ul class="copyright">
+			<li>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+		</ul>
+	</div>
+</footer>

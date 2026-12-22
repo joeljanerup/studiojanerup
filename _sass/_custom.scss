@@ -1,0 +1,129 @@
+/* Studio Janerup – egna tillägg ovanpå Phantom */
+
+#header {
+	padding-top: 2.5em;
+
+	@include breakpoint('<=small') {
+		padding-top: 1.5em;
+	}
+}
+
+#header > .inner {
+	align-items: center;
+	display: flex;
+	gap: 0.5em;
+	justify-content: space-between;
+	padding-bottom: _size(element-margin) * 1.25;
+
+	.logo {
+		align-items: center;
+		display: flex;
+		margin: 0;
+
+		.symbol { flex: 0 0 auto; }
+	}
+
+	nav {
+		flex: 0 0 auto;
+		position: static;
+		z-index: auto;
+	}
+}
+
+.hero {
+	align-items: center;
+	display: grid;
+	gap: 2em;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	margin-bottom: 3em;
+
+	h1 { margin-bottom: 0.4em; }
+	.hero-copy .actions {
+		margin-bottom: 0;
+
+		@include breakpoint('>xsmall') {
+			flex-wrap: wrap;
+			row-gap: 0.75em;
+		}
+	}
+	.hero-logo { display: block; justify-self: center; width: min(100%, 20em); }
+
+	@include breakpoint('<=small') {
+		grid-template-columns: minmax(0, 1fr);
+
+		.hero-logo { width: min(100%, 12em); }
+	}
+}
+
+.empty { opacity: .7; }
+
+/* Galleri – lugnare än originalets färgade tona: bilden syns, färgen kommer vid hover */
+.tiles article {
+	> .image {
+		img { aspect-ratio: 1 / 1; object-fit: cover; }
+		&:before { opacity: 0.12; }
+		&:after { display: none; }
+	}
+	> a h2 { opacity: 0; transition: opacity .5s ease; }
+	body:not(.is-touch) &:hover {
+		> .image:before { background-color: #443B34; opacity: 0.55; }
+		> a h2 { opacity: 1; }
+	}
+}
+body.is-touch .tiles article {
+	> .image:before { opacity: 0.35; }
+	> a h2 { opacity: 1; font-size: 1.2em; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+}
+
+.lightbox {
+	align-items: center;
+	background: rgba(40, 33, 28, .95);
+	color: #F5F1E6;
+	cursor: zoom-out;
+	display: none;
+	flex-direction: column;
+	inset: 0;
+	justify-content: center;
+	position: fixed;
+	z-index: 20000;
+	&.open { display: flex; }
+	img { max-height: 85vh; max-width: 92vw; }
+	p { margin: 1em 0 0; }
+}
+
+/* Produktkort */
+.products {
+	display: grid;
+	gap: 2em;
+	grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+	margin-bottom: 2em;
+}
+
+.product {
+	background: #EBE4D3;
+	border-radius: 4px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	img, .placeholder { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+	.placeholder { align-items: center; background: #DDD3BE; display: flex; justify-content: center; opacity: .8; }
+	.card-body { display: flex; flex: 1; flex-direction: column; padding: 1.25em; }
+	h3 { margin: 0 0 .25em; }
+	.price { color: #B5795A; font-weight: 700; margin: 0 0 .75em; }
+	.desc { flex: 1; }
+	.button { margin-top: .5em; }
+	&.sold-out { opacity: .55; }
+}
+
+.badge { border: 1px solid #443B34; display: inline-block; font-size: .8em; letter-spacing: .15em; padding: .3em .8em; text-transform: uppercase; }
+
+.order-form { max-width: 40em; }
+
+.tally-form {
+	border: 0;
+	display: block;
+	// Tally leaves an 8px gutter even with alignLeft enabled.
+	margin-left: -8px;
+	max-width: 42em;
+	width: 100%;
+}

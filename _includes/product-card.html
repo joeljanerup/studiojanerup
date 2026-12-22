@@ -1,0 +1,17 @@
+<article class="product{% unless include.product.available %} sold-out{% endunless %}">
+  {% if include.product.image %}
+    <img src="{{ include.product.image | relative_url }}" alt="{{ include.product.title }}" loading="lazy">
+  {% else %}
+    <div class="placeholder" aria-hidden="true">Bild kommer</div>
+  {% endif %}
+  <div class="card-body">
+    <h3>{{ include.product.title }}</h3>
+    {% if include.product.price %}<p class="price">{{ include.product.price }} kr</p>{% endif %}
+    <div class="desc">{{ include.product.content | markdownify }}</div>
+    {% if include.product.available %}
+      <a class="button primary" href="{{ "/bestall/" | relative_url }}?produkt={{ include.product.title | uri_escape }}">Beställ</a>
+    {% else %}
+      <span class="badge">Slutsåld</span>
+    {% endif %}
+  </div>
+</article>

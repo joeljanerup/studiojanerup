@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<header class="hero">
+	<div class="hero-copy">
+		<h1>{{ page.title }}</h1>
+		{{ content }}
+		<ul class="actions">
+			<li><a href="{{ "/portfolio/" | relative_url }}" class="button primary">Se keramiken</a></li>
+			<li><a href="{{ "/bestall/" | relative_url }}" class="button">Beställ keramik</a></li>
+		</ul>
+	</div>
+	<img class="hero-logo" src="{{ "assets/images/logo.svg" | relative_url }}" alt="{{ site.title }}" />
+</header>
+
+<h2>Senaste arbetena</h2>
+{% include gallery.html limit=6 %}

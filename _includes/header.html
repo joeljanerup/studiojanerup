@@ -1,0 +1,25 @@
+<!-- Header -->
+<header id="header">
+	<div class="inner">
+		<a href="{{ "/" | relative_url }}" class="logo">
+			<span class="symbol"><img src="{{ "assets/images/emblem.svg" | relative_url }}" alt="" /></span><span class="title">{{ site.title }}</span>
+		</a>
+		<nav>
+			<ul>
+				<li><a href="#menu">Meny</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<!-- Menu: byggs automatiskt av sidor med nav-menu: true, sorterade på nav-order -->
+<nav id="menu">
+	<h2>Meny</h2>
+	<ul>
+		<li><a href="{{ "/" | relative_url }}">Hem</a></li>
+		{% assign nav_pages = site.html_pages | where: "nav-menu", true | where_exp: "item", "item.layout != 'home'" | sort: "nav-order" %}
+		{% for p in nav_pages %}
+		<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+		{% endfor %}
+	</ul>
+</nav>

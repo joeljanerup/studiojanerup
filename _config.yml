@@ -1,0 +1,58 @@
+title: Studio Janerup
+subtitle: Handgjord keramik
+description: Sabina Janerup formar lera för hand genom kavling och ringling. Se handgjorda koppar, skålar och kärl från Studio Janerup eller skicka en beställningsförfrågan.
+locale: sv_SE
+image: /assets/images/og-image.png
+twitter:
+  card: summary_large_image
+social:
+  name: Studio Janerup
+  links:
+    - https://www.instagram.com/studiojanerup/
+email: hej@studiojanerup.se   # visas aldrig som text i HTML (förhindrar spam-skördare)
+author: Studio Janerup
+lang: sv
+
+# Egen domän (studiojanerup.se): baseurl är tom. Vid GitHub-projektadress (användare.github.io/repo) sätt baseurl till "/<repo-namn>".
+baseurl: ""
+url: https://studiojanerup.se
+
+# Logotyp (webbanpassad version genererad från originalet)
+logo: assets/images/icon-512.png
+
+# Sociala medier (nyckeln måste matcha ett Font Awesome-ikonnamn). Tomt värde = visas inte.
+socials:
+  Instagram: "https://www.instagram.com/studiojanerup/"
+
+# Beställningsformulär via Tally (https://tally.so). Klistra in formulärets ID, t.ex. "wMeXyz" från tally.so/r/wMeXyz.
+# Tomt = enkelt inbyggt formulär som öppnar mejlprogrammet med färdig text.
+tally_form_id: "OQPpkK"
+order_form_endpoint: ""
+
+markdown: kramdown
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  products:
+    output: false
+
+sass:
+  style: compressed
+
+exclude:
+  - "*.gemspec"
+  - LICENSE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - 1c7f4ce3-8270-4042-a88f-0bac02de6989.jpg
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-image.png

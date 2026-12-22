@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Studio Janerup är Sabina Janerups keramikverkstad. Sabina kavlar och ringlar leran för hand. Beställningar läggs via formuläret på webbplatsen.
+
+## Sidor
+
+- [Hem]({{ '/' | absolute_url }}): Översikt och senaste arbetena
+- [Portfolio]({{ '/portfolio/' | absolute_url }}): Bilder på färdig keramik
+- [Butik]({{ '/butik/' | absolute_url }}): Keramik som går att beställa
+- [Beställ]({{ '/bestall/' | absolute_url }}): Beställnings- och förfrågningsformulär
+- [Om]({{ '/om/' | absolute_url }}): Om keramikern
+
+## Kontakt
+
+- Instagram: https://www.instagram.com/studiojanerup/
